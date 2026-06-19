@@ -1,0 +1,20 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import basicSsl from '@vitejs/plugin-basic-ssl'
+
+export default defineConfig({
+  plugins: [
+    react(),
+    basicSsl() // This forces Vite to run securely so your phone camera works
+  ],
+  server: {
+    host: '0.0.0.0', // Allows your phone to connect
+    port: 5173,
+    proxy: {
+      '/api': {
+        target: 'http://192.168.100.158:5000',
+        changeOrigin: true,
+      }
+    }
+  }
+})

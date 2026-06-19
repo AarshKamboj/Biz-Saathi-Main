@@ -1,0 +1,16 @@
+# Node modules
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables (CRITICAL)
+.env
+server/.env
+client/.env
+
+# Build files
+dist/
+client/dist/
+
+# System files
+.DS_Store
